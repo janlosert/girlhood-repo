@@ -1,5 +1,5 @@
 // Hover Button
-function initHoverButton(selector: string) {
+function initHoverButton(selector) {
   $(selector).each(function () {
     const trigger = $(this);
     const icon = trigger.find('[data-hover-button="icon"]');
@@ -40,7 +40,7 @@ function initHoverButton(selector: string) {
   });
 }
 
-function cleanupHoverButton(selector: string) {
+function cleanupHoverButton(selector) {
   $(selector).each(function () {
     const trigger = $(this);
     const tl = trigger.data('hoverTimeline');
@@ -59,7 +59,7 @@ function cleanupHoverButton(selector: string) {
   });
 }
 
-let resizeTimeout: ReturnType<typeof setTimeout> | undefined;
+let resizeTimeout;
 $(window).on('resize', function () {
   clearTimeout(resizeTimeout);
   resizeTimeout = setTimeout(function () {
